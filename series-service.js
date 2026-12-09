@@ -10,3 +10,31 @@ export const getLastSeasonNumber = show => {
 
 export const getNextSeasonYear = show =>
   show?.nextSeason?.year ?? "No announcement";
+
+
+
+// --- חלק B: פונקציות של מערכים ---
+
+export const getById = (series, id) =>
+  series.find(show => show.id === id);
+
+export const getSeasonsCount = series =>
+  series.map(show => ({
+    title: show.title,
+    seasons: show.seasons.length,
+  }));
+
+export const hasTopEpisode = (show, minRating) =>
+  Boolean(
+    show?.seasons?.some(season =>
+      season.episodes.some(episode => episode.rating >= minRating)
+    )
+  );
+
+export const getCreatorsFrom = (series, country) =>
+  series
+    .filter(show => show.creator?.country === country)
+    .map(show => show.creator.name);
+
+export const sortByStartYear = series =>
+  [...series].sort((a, b) => a.startYear - b.startYear);
